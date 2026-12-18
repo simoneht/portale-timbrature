@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/png" href="/img/icon-transparent.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <title>Dashboard dipendenti</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <section class="login-card">
+      <header class="brand">
+        <img src="/img/logo-wecom.png" alt="We:Com">
+      </header>
+      <div class="login-body">
+        <div class="status-header">
+          <p class="eyebrow">Accesso completato</p>
+          <button class="menu-button" id="menu-button" type="button"
+            aria-haspopup="true" aria-expanded="false" aria-label="Apri menu">⋯</button>
+          <div class="action-menu" id="action-menu" hidden>
+            <a class="menu-client-link" href="/clienti.html">Gestisci clienti</a>
+            <a class="menu-calendar-link" href="/calendario.html">Calendario mensile</a>
+            <a class="menu-workdays-link" href="/giorni-lavorativi.html">Giorni lavorativi</a>
+            <div class="menu-backup-actions">
+              <button class="menu-backup-button" id="export-backup-button"
+                type="button">Esporta backup</button>
+              <button class="menu-backup-button" id="import-backup-button"
+                type="button">Ripristina backup</button>
+              <input id="import-backup-file" type="file"
+                accept="application/json,.json" hidden>
+            </div>
+            <p class="menu-backup-status" id="backup-status" role="status"></p>
+            <button class="menu-logout-button" id="logout-button" type="button">Logout</button>
+          </div>
+        </div>
+        <div class="employee-row">
+          <h1 id="welcome">Benvenuto</h1>
+          <img class="group-logo" id="company-logo" alt="" hidden>
+        </div>
+        <dl class="attendance-grid" id="attendance" aria-label="Riepilogo giornaliero">
+          <div class="attendance-row" id="service-row">
+            <dt id="worked-label">In servizio da</dt>
+            <dd id="worked-time">--</dd>
+          </div>
+          <div class="attendance-row" id="worked-today-row" hidden>
+            <dt>Ore lavorate oggi</dt>
+            <dd id="worked-today">--</dd>
+          </div>
+          <div class="attendance-row" id="lunch-row" hidden>
+            <dt>In pausa pranzo da</dt>
+            <dd id="lunch-time">--</dd>
+          </div>
+        </dl>
+        <form class="checkin-form" id="checkin-form" hidden>
+          <label for="work-center">Sede di lavoro</label>
+          <select id="work-center" required>
+            <option value="">Seleziona una sede di lavoro</option>
+          </select>
+          <div id="other-center-container" hidden>
+            <label for="other-work-center">Altre sedi</label>
+            <select id="other-work-center">
+              <option value="">Seleziona una sede</option>
+            </select>
+          </div>
+          <div class="client-context" id="checkin-client-context" hidden>
+            <label for="checkin-client-name">Cliente</label>
+            <input id="checkin-client-name" list="client-options" type="text"
+              autocomplete="off" placeholder="Nome del cliente">
+          </div>
+          <button class="submit checkin-button" id="checkin-button" type="submit" disabled>
+            Inserisci timbratura di ingresso
+          </button>
+          <p class="error" id="checkin-error" role="alert"></p>
+        </form>
+        <div class="work-context" id="work-context" hidden>
+          <div class="work-context-row">
+            <div>
+              <label for="current-work-center">Sede di lavoro</label>
+              <select id="current-work-center" disabled></select>
+            </div>
+          </div>
+          <div class="client-context" id="client-context" hidden>
+            <label for="client-name">Cliente</label>
+            <div class="client-save-row">
+              <input id="client-name" list="client-options" type="text" autocomplete="off"
+                placeholder="Nome del cliente">
+              <button class="save-context-button" id="save-context-button" type="button">Salva</button>
+              <datalist id="client-options"></datalist>
+            </div>
+          </div>
+        </div>
+        <div class="attendance-actions" id="attendance-actions" hidden>
+          <button class="submit attendance-action" id="lunch-button" type="button">
+            Pausa pranzo
+          </button>
+          <button class="submit attendance-action" id="checkout-button" type="button">
+            Uscita
+          </button>
+        </div>
+        <div class="lunch-end-actions" id="lunch-end-actions" hidden>
+          <button class="submit attendance-action" id="end-lunch-button" type="button">
+            Termina pausa pranzo
+          </button>
+        </div>
+        <p class="error" id="attendance-error" role="alert"></p>
+      </div>
+    </section>
+  </main>
+  <script src="/js/api-config.js"></script>
+  <script src="/js/dashboard.js"></script>
+  <script src="/js/register-sw.js"></script>
+</body>
+</html>
