@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f7fb">
+  <link rel="icon" type="image/png" href="/img/icon-transparent.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <title>Gestione clienti</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <section class="login-card client-page-card">
+      <header class="brand">
+        <img src="/img/logo-wecom.png" alt="We:Com">
+      </header>
+      <div class="login-body">
+        <div class="client-page-header">
+          <div>
+            <p class="eyebrow">Preferenze</p>
+            <h1>Clienti salvati</h1>
+          </div>
+          <a class="back-button" href="/dashboard" aria-label="Torna alla dashboard">‹</a>
+        </div>
+
+        <div class="client-page-add">
+          <label for="new-client-name">Nome cliente</label>
+          <div class="client-add-row">
+            <input id="new-client-name" type="text" autocomplete="off"
+              placeholder="Aggiungi un cliente">
+            <button id="add-client-button" type="button">Aggiungi</button>
+          </div>
+        </div>
+
+        <div class="client-page-list" id="client-manager-list"
+          aria-label="Elenco clienti salvati"></div>
+      </div>
+    </section>
+  </main>
+  <script src="/js/clienti.js"></script>
+  <script src="/js/register-sw.js"></script>
+</body>
+</html>
