@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f7fb">
+  <link rel="icon" type="image/png" href="/img/icon-transparent.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <title>Calendario mensile</title>
+  <link rel="stylesheet" href="/css/styles.css?v=20261213-1525">
+</head>
+<body>
+  <main class="shell calendar-shell">
+    <section class="login-card calendar-card">
+      <header class="brand">
+        <img src="/img/logo-wecom.png" alt="We:Com">
+      </header>
+      <div class="login-body">
+        <div class="calendar-header">
+          <div>
+            <p class="eyebrow calendar-presences">
+              Presenze
+              <span class="calendar-user-name" id="calendar-user-name"></span>
+            </p>
+            <h1 id="calendar-title">Calendario mensile</h1>
+          </div>
+          <a class="back-button" href="/dashboard" aria-label="Torna alla dashboard">‹</a>
+        </div>
+
+        <div class="month-navigation">
+          <button class="month-nav-button" id="previous-month" type="button"
+            aria-label="Mese precedente">‹</button>
+          <div class="month-picker-field">
+            <label for="month-picker">Mese</label>
+            <input id="month-picker" class="month-picker" type="month">
+          </div>
+          <button class="month-nav-button" id="next-month" type="button"
+            aria-label="Mese successivo">›</button>
+        </div>
+
+        <div class="calendar-weekdays" aria-hidden="true">
+          <span>Lun</span><span>Mar</span><span>Mer</span>
+          <span>Gio</span><span>Ven</span><span>Sab</span><span>Dom</span>
+        </div>
+        <div class="calendar-grid" id="calendar-grid"
+          aria-label="Calendario mensile delle presenze"></div>
+      </div>
+    </section>
+  </main>
+  <div class="client-modal" id="client-modal" role="dialog"
+    aria-modal="true" aria-labelledby="client-modal-title" hidden>
+    <div class="client-modal-panel">
+      <div class="client-modal-header">
+        <h2 id="client-modal-title">Cliente</h2>
+        <button class="client-modal-close" id="client-modal-close"
+          type="button" aria-label="Chiudi">×</button>
+      </div>
+      <label for="calendar-client-name">Cliente</label>
+      <input id="calendar-client-name" list="calendar-client-options"
+        type="text" autocomplete="off" placeholder="Nome del cliente">
+      <datalist id="calendar-client-options"></datalist>
+      <button class="save-context-button" id="calendar-client-save"
+        type="button">Salva</button>
+    </div>
+  </div>
+  <script src="/js/api-config.js"></script>
+  <script src="/js/calendario.js"></script>
+  <script src="/js/register-sw.js"></script>
+</body>
+</html>
