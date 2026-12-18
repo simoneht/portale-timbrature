@@ -178,12 +178,17 @@ async function loadAbsences(year, month) {
       cache: "no-store"
     });
     if (!response.ok) return;
-    const html = await response.text();
-    const documentData = new DOMParser().parseFromString(html, "text/html");
-    const script = documentData.querySelector("#__NEXT_DATA__");
-    if (!script) return;
-    const nextData = JSON.parse(script.textContent);
-    const leaves = nextData?.props?.pageProps?.response;
+    const rawText = await response.text();
+    let payload = null;
+    try {
+      payload = JSON.parse(rawText);
+    } catch (_) {
+      const documentData = new DOMParser().parseFromString(rawText, "text/html");
+      const script = documentData.querySelector("#__NEXT_DATA__");
+      if (!script) return;
+      payload = JSON.parse(script.textContent);
+    }
+    const leaves = payload?.props?.pageProps?.response ?? payload?.pageProps?.response;
     if (!Array.isArray(leaves)) return;
 
     for (const item of leaves) {

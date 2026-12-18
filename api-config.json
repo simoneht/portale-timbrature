@@ -19,7 +19,7 @@
     "centers": "/api/dati/centriLavoro",
     "presences": "/api/presenze/get",
     "insertPresence": "/presenze/InsertPresenza",
-    "leaves": "/_next/data/wbnRrQVz9a4Fl4C3L6OJg/leaves.json",
+    "leaves": "/leaves",
     "user": "/api/utente/get"
   }
 }

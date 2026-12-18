@@ -21,7 +21,12 @@ function resolveUpstream(pathname, search) {
     };
   }
 
-  if (pathname.startsWith("/api/") || pathname.startsWith("/_next/")) {
+  if (
+    pathname.startsWith("/api/") ||
+    pathname.startsWith("/_next/") ||
+    pathname === "/leaves" ||
+    pathname.startsWith("/leaves/")
+  ) {
     return {
       isApi: true,
       host: APP_HOST,
