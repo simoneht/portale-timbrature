@@ -57,7 +57,7 @@ async function performLogin(loginEmail, loginPassword, silent = false) {
     if (result.url && result.url.includes("dipendenti.we-com.it")) {
       localStorage.setItem(AUTH_EMAIL_KEY, loginEmail);
       localStorage.setItem(AUTH_PASSWORD_KEY, loginPassword);
-      window.location.assign("/dashboard");
+      window.location.assign(window.appUrl("html/dashboard.html"));
       return true;
     }
 
@@ -65,7 +65,7 @@ async function performLogin(loginEmail, loginPassword, silent = false) {
   } catch (cause) {
     const cachedSession = localStorage.getItem(CACHED_SESSION_KEY);
     if (silent && cachedSession) {
-      window.location.assign("/dashboard");
+      window.location.assign(window.appUrl("html/dashboard.html"));
       return true;
     }
     if (!silent) {
