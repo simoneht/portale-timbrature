@@ -1,5 +1,6 @@
 {
   "mockEnabled": false,
+  "sameOriginProxy": true,
   "real": {
     "host": "dipendenti.we-com.it",
     "backendHost": "backend-dipendenti.we-com.it"

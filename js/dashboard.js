@@ -226,7 +226,6 @@ populateClientSuggestions();
         if (!session || !session.uid) {
           throw new Error("Sessione non valida");
         }
-        localStorage.setItem("portale-cached-session", JSON.stringify(session));
         currentUserId = session.uid;
         const displayName = (session.display_name || "utente")
           .replace(/\s*\(Ut Portale\)\s*$/i, "")
@@ -238,7 +237,7 @@ populateClientSuggestions();
           .toLowerCase();
         const companyLogo = document.querySelector("#company-logo");
         if (companyName === "hi. tech srl") {
-          companyLogo.src = "/img/logo-hitech.png";
+          companyLogo.src = window.appUrl("img/logo-hitech.png");
           companyLogo.alt = "Hi. Tech";
           companyLogo.hidden = false;
         } else {
@@ -249,30 +248,7 @@ populateClientSuggestions();
         loadAttendance(session.uid);
       })
       .catch(() => {
-        let cached = null;
-        try {
-          cached = JSON.parse(localStorage.getItem("portale-cached-session") || "null");
-        } catch (_) {}
-        if (!cached || !cached.uid) {
-          window.location.replace("/");
-          return;
-        }
-        currentUserId = cached.uid;
-        const displayName = (cached.display_name || "utente")
-          .replace(/\s*\(Ut Portale\)\s*$/i, "")
-          .trim();
-        document.querySelector("#welcome").textContent = displayName;
-        const companyName = (cached.company_name || "").trim().toLowerCase();
-        const companyLogo = document.querySelector("#company-logo");
-        if (companyName === "hi. tech srl") {
-          companyLogo.src = "/img/logo-hitech.png";
-          companyLogo.alt = "Hi. Tech";
-          companyLogo.hidden = false;
-        } else {
-          companyLogo.removeAttribute("src");
-          companyLogo.hidden = true;
-        }
-        loadAttendance(cached.uid);
+        window.location.replace(window.appUrl("index.html"));
       });
 
     async function loadAttendance(userId) {
@@ -298,32 +274,18 @@ populateClientSuggestions();
         });
         if (!response.ok) throw new Error("Presenze non disponibili");
         const entries = await response.json();
-        localStorage.setItem(
-          `portale-presenze:${userId}:${date}`,
-          JSON.stringify(entries)
-        );
         renderAttendance(Array.isArray(entries) ? entries : []);
       } catch (_) {
-        let cachedEntries = null;
-        try {
-          cachedEntries = JSON.parse(
-            localStorage.getItem(`portale-presenze:${userId}:${date}`) || "null"
-          );
-        } catch (_) {}
-        if (Array.isArray(cachedEntries)) {
-          renderAttendance(cachedEntries);
-        } else {
-          clearLiveTimers();
-          document.querySelector("#worked-today-row").hidden = true;
-          document.querySelector("#lunch-row").hidden = true;
-          document.querySelector("#checkin-form").hidden = true;
-          document.querySelector("#attendance-actions").hidden = true;
-          document.querySelector("#lunch-end-actions").hidden = true;
-          document.querySelector("#work-context").hidden = true;
-          document.querySelector("#service-row").hidden = false;
-          document.querySelector("#worked-label").textContent = "Stato";
-          document.querySelector("#worked-time").textContent = "Fuori servizio";
-        }
+        clearLiveTimers();
+        document.querySelector("#worked-today-row").hidden = true;
+        document.querySelector("#lunch-row").hidden = true;
+        document.querySelector("#checkin-form").hidden = true;
+        document.querySelector("#attendance-actions").hidden = true;
+        document.querySelector("#lunch-end-actions").hidden = true;
+        document.querySelector("#work-context").hidden = true;
+        document.querySelector("#service-row").hidden = false;
+        document.querySelector("#worked-label").textContent = "Stato";
+        document.querySelector("#worked-time").textContent = "Fuori servizio";
       }
     }
 
@@ -915,7 +877,7 @@ populateClientSuggestions();
           credentials: "include",
           body: new URLSearchParams({
             csrfToken,
-            callbackUrl: "/",
+            callbackUrl: await window.ApiConfig.callbackUrl(),
             json: "true"
           })
         });
@@ -923,6 +885,6 @@ populateClientSuggestions();
         localStorage.removeItem("portale-auth-email");
         localStorage.removeItem("portale-auth-password");
         localStorage.removeItem("portale-cached-session");
-        window.location.replace("/");
+        window.location.replace(window.appUrl("index.html"));
       }
     });

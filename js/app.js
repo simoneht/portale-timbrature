@@ -6,7 +6,6 @@ const submit = document.querySelector("#submit");
 const showPassword = document.querySelector("#show-password");
 const AUTH_EMAIL_KEY = "portale-auth-email";
 const AUTH_PASSWORD_KEY = "portale-auth-password";
-const CACHED_SESSION_KEY = "portale-cached-session";
 
 async function performLogin(loginEmail, loginPassword, silent = false) {
   if (!silent) {
@@ -42,32 +41,30 @@ async function performLogin(loginEmail, loginPassword, silent = false) {
     });
 
     if (!loginResponse.ok) {
-      if (loginResponse.status === 401 || loginResponse.status === 403) {
-        localStorage.removeItem(AUTH_EMAIL_KEY);
-        localStorage.removeItem(AUTH_PASSWORD_KEY);
-        localStorage.removeItem(CACHED_SESSION_KEY);
-      }
       localStorage.removeItem(AUTH_EMAIL_KEY);
       localStorage.removeItem(AUTH_PASSWORD_KEY);
-      localStorage.removeItem(CACHED_SESSION_KEY);
       throw new Error("Credenziali non accettate.");
     }
     const result = await loginResponse.json();
+    const loginSucceeded = Boolean(
+      result.url &&
+      !result.url.includes("error=") &&
+      (
+        result.url.includes("dipendenti.we-com.it") ||
+        result.url.startsWith(window.location.origin) ||
+        result.url.startsWith("/")
+      )
+    );
 
-    if (result.url && result.url.includes("dipendenti.we-com.it")) {
+    if (loginSucceeded) {
       localStorage.setItem(AUTH_EMAIL_KEY, loginEmail);
       localStorage.setItem(AUTH_PASSWORD_KEY, loginPassword);
-      window.location.assign("/dashboard");
+      window.location.assign(window.appUrl("html/dashboard.html"));
       return true;
     }
 
     throw new Error("Credenziali non accettate.");
   } catch (cause) {
-    const cachedSession = localStorage.getItem(CACHED_SESSION_KEY);
-    if (silent && cachedSession) {
-      window.location.assign("/dashboard");
-      return true;
-    }
     if (!silent) {
       error.textContent =
         cause instanceof Error ? cause.message : "Accesso non riuscito.";

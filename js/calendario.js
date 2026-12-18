@@ -172,7 +172,8 @@ function calendarLocationName(locationName, context) {
 async function loadAbsences(year, month) {
   monthAbsences = new Map();
   try {
-    const response = await fetch("/leaves?offset=0&order_by=date_from+desc", {
+    const leavesEndpoint = await window.ApiConfig.endpoint("leaves");
+    const response = await fetch(`${leavesEndpoint}?offset=0&order_by=date_from+desc`, {
       credentials: "include",
       cache: "no-store"
     });
@@ -413,7 +414,7 @@ loadCalendarSession()
   .then((response) => response.ok ? response.json() : null)
   .then((session) => {
     if (!session || !session.uid) {
-      window.location.replace("/");
+      window.location.replace(window.appUrl("index.html"));
       return;
     }
     currentUserId = session.uid;
@@ -427,7 +428,7 @@ loadCalendarSession()
       `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
     loadMonth();
   })
-  .catch(() => window.location.replace("/"));
+  .catch(() => window.location.replace(window.appUrl("index.html")));
 
 monthPicker.addEventListener("change", loadMonth);
 
