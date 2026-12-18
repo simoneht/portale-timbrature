@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f7fb">
+  <link rel="icon" type="image/png" href="/img/icon-transparent.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <title>Accesso dipendenti</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <section class="login-card" aria-labelledby="login-title">
+      <header class="brand">
+        <img src="/img/logo-wecom.png" alt="We:Com">
+      </header>
+
+      <div class="login-body">
+        <p class="eyebrow">Area riservata</p>
+        <h1 id="login-title">Accedi</h1>
+
+        <form id="login-form" novalidate>
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="username" required>
+
+          <label for="password">Password</label>
+          <div class="password-row">
+            <input id="password" name="password" type="password" autocomplete="current-password" required>
+            <button class="show-password" id="show-password" type="button" aria-label="Mostra password">Mostra</button>
+          </div>
+
+          <p class="error" id="error" role="alert"></p>
+          <button class="submit" id="submit" type="submit">Accedi</button>
+        </form>
+      </div>
+    </section>
+  </main>
+  <script src="/js/api-config.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/register-sw.js"></script>
+</body>
+</html>
