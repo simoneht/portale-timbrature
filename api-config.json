@@ -1,0 +1,24 @@
+{
+  "mockEnabled": false,
+  "real": {
+    "host": "dipendenti.we-com.it",
+    "backendHost": "backend-dipendenti.we-com.it"
+  },
+  "mock": {
+    "host": "192.168.1.2:8443",
+    "backendHost": "192.168.1.2:8443"
+  },
+  "api": {
+    "auth": {
+      "csrf": "/api/auth/csrf",
+      "callback": "/api/auth/callback/credentials",
+      "session": "/api/auth/session",
+      "signout": "/api/auth/signout"
+    },
+    "centers": "/api/dati/centriLavoro",
+    "presences": "/api/presenze/get",
+    "insertPresence": "/presenze/InsertPresenza",
+    "leaves": "/_next/data/wbnRrQVz9a4Fl4C3L6OJg/leaves.json",
+    "user": "/api/utente/get"
+  }
+}
