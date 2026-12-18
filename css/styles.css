@@ -1,0 +1,1036 @@
+:root {
+  color-scheme: light;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #f4f7fb;
+  color: #1d2733;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: #f4f7fb;
+}
+
+.shell {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.login-card {
+  width: min(420px, 100%);
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 18px 50px rgba(31, 54, 78, 0.12);
+}
+
+.brand {
+  min-height: 112px;
+  display: grid;
+  align-items: center;
+  padding: 20px 28px;
+  border-bottom: 1px solid #edf1f5;
+  background: #fff;
+}
+
+.brand img {
+  display: block;
+  width: 100%;
+  max-height: 72px;
+  object-fit: contain;
+}
+
+.login-body {
+  padding: 28px;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  color: #27a6dc;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0 0 24px;
+  font-size: 30px;
+  line-height: 1.1;
+}
+
+.employee-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 72px;
+}
+
+.employee-row h1 {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.group-logo {
+  width: 180px;
+  max-width: 48%;
+  height: auto;
+  flex: 0 1 180px;
+  object-fit: contain;
+}
+
+.attendance-grid {
+  display: grid;
+  gap: 8px;
+  margin: 20px 0 0;
+}
+
+.attendance-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 16px;
+  padding: 4px 0;
+}
+
+.attendance-row[hidden] {
+  display: none;
+}
+
+.attendance-row dt,
+.attendance-row dd {
+  margin: 0;
+}
+
+.attendance-row dt {
+  color: #566270;
+  font-size: 15px;
+}
+
+.attendance-row dd {
+  color: #1d2733;
+  font-size: 16px;
+  font-weight: 800;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.checkin-form {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.checkin-form[hidden] {
+  display: none;
+}
+
+.checkin-form select {
+  width: 100%;
+  height: 48px;
+  border: 1px solid #cfd8e3;
+  border-radius: 10px;
+  padding: 0 12px;
+  background: #fff;
+  color: #1d2733;
+  font: inherit;
+}
+
+.checkin-button {
+  margin-top: 4px;
+}
+
+.checkin-button:disabled {
+  background: #a8bac6;
+  cursor: not-allowed;
+  opacity: 0.75;
+}
+
+.attendance-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.attendance-actions[hidden] {
+  display: none;
+}
+
+.lunch-end-actions {
+  display: grid;
+  margin-top: 18px;
+}
+
+.lunch-end-actions[hidden] {
+  display: none;
+}
+
+.attendance-action {
+  min-height: 50px;
+  padding: 10px;
+  line-height: 1.2;
+}
+
+.attendance-action:disabled {
+  background: #a8bac6;
+  cursor: not-allowed;
+  opacity: 0.75;
+}
+
+.work-context {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.work-context[hidden],
+.client-context[hidden] {
+  display: none;
+}
+
+.work-context-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: end;
+  gap: 10px;
+}
+
+.work-context-row > div,
+.client-context {
+  display: grid;
+  gap: 6px;
+}
+
+.work-context select,
+.client-context input {
+  width: 100%;
+  height: 44px;
+  border: 1px solid #cfd8e3;
+  border-radius: 10px;
+  padding: 0 12px;
+  background: #fff;
+  color: #1d2733;
+  font: inherit;
+}
+
+.work-context select:disabled {
+  color: #566270;
+  background: #f1f4f7;
+  opacity: 1;
+  -webkit-text-fill-color: #566270;
+}
+
+.save-context-button {
+  height: 44px;
+  border: 0;
+  border-radius: 10px;
+  padding: 0 14px;
+  background: #167cac;
+  color: #fff;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.save-context-button:disabled {
+  background: #a8bac6;
+  cursor: not-allowed;
+  opacity: 0.75;
+}
+
+.client-save-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+}
+
+#other-center-container {
+  display: grid;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+#other-center-container[hidden] {
+  display: none;
+}
+
+.logout-button {
+  display: block;
+  margin: 18px 0 0 auto;
+  border: 0;
+  background: transparent;
+  color: #6a7582;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.status-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.status-header .eyebrow {
+  margin: 0;
+}
+
+.menu-button {
+  width: 38px;
+  height: 38px;
+  border: 1px solid #dce4ec;
+  border-radius: 50%;
+  background: #fff;
+  color: #3d4a57;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.action-menu {
+  position: absolute;
+  z-index: 20;
+  top: 46px;
+  right: 0;
+  width: min(330px, calc(100vw - 64px));
+  max-height: 70vh;
+  overflow-y: auto;
+  border: 1px solid #dce4ec;
+  border-radius: 12px;
+  padding: 14px;
+  background: #fff;
+  box-shadow: 0 16px 40px rgba(31, 54, 78, 0.18);
+}
+
+.action-menu[hidden] {
+  display: none;
+}
+
+.client-manager h2 {
+  margin: 0 0 10px;
+  font-size: 16px;
+}
+
+.client-add-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.client-add-row input {
+  width: 100%;
+  height: 40px;
+  border: 1px solid #cfd8e3;
+  border-radius: 8px;
+  padding: 0 10px;
+  font: inherit;
+}
+
+.client-add-row button,
+.client-manager-item button {
+  border: 0;
+  border-radius: 8px;
+  background: #eef5f8;
+  color: #236f9c;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.client-add-row button {
+  padding: 0 10px;
+}
+
+.client-manager-list {
+  display: grid;
+  gap: 6px;
+}
+
+.client-manager-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 32px 32px 32px;
+  align-items: center;
+  gap: 5px;
+}
+
+.client-manager-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+}
+
+.client-manager-item button {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+}
+
+.menu-logout-button {
+  width: 100%;
+  height: 42px;
+  margin-top: 12px;
+  border: 0;
+  border-radius: 8px;
+  background: #eef2f5;
+  color: #bd2c2c;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.menu-client-link {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 42px;
+  border-radius: 8px;
+  background: #eef5f8;
+  color: #236f9c;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.menu-calendar-link {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 42px;
+  margin-top: 8px;
+  border-radius: 8px;
+  background: #f0eef8;
+  color: #5d4b92;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.menu-workdays-link {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 42px;
+  margin-top: 8px;
+  border-radius: 8px;
+  background: #edf2f7;
+  color: #526477;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.menu-backup-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.menu-backup-button {
+  min-height: 42px;
+  border: 1px solid #dce4ec;
+  border-radius: 8px;
+  background: #fff;
+  color: #236f9c;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.menu-backup-status {
+  min-height: 18px;
+  margin: 6px 0 0;
+  color: #566270;
+  font-size: 12px;
+}
+
+.client-page-card {
+  width: min(520px, 100%);
+}
+
+.client-page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.calendar-header > div {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.client-page-header h1 {
+  margin: 4px 0 0;
+  font-size: 24px;
+}
+
+.back-button {
+  height: 40px;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid #dce4ec;
+  border-radius: 8px;
+  padding: 0 12px;
+  color: #236f9c;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.client-page-header .back-button {
+  width: 40px;
+  flex: 0 0 40px;
+  padding: 0;
+  font-size: 30px;
+  line-height: 1;
+}
+
+.workdays-header .back-button {
+  width: 40px;
+  flex: 0 0 40px;
+  padding: 0;
+  font-size: 30px;
+  line-height: 1;
+}
+
+.client-page-add {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.client-page-list {
+  max-height: 58vh;
+  overflow-y: auto;
+  display: grid;
+  gap: 6px;
+  padding-right: 4px;
+}
+
+.workdays-card {
+  width: min(520px, 100%);
+}
+
+.workdays-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.workdays-header h1 {
+  margin: 4px 0 0;
+  font-size: 24px;
+}
+
+.workdays-description {
+  margin: 0 0 16px;
+  color: #566270;
+  font-size: 14px;
+}
+
+.workdays-list {
+  display: grid;
+  gap: 8px;
+}
+
+.workdays-list label {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #e1e7ed;
+  border-radius: 10px;
+  padding: 0 12px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.workdays-list input {
+  width: 18px;
+  height: 18px;
+  accent-color: #167cac;
+}
+
+.calendar-shell {
+  place-items: start center;
+  padding-top: 0;
+  padding-bottom: 24px;
+}
+
+.calendar-shell .calendar-card {
+  margin-top: 0;
+}
+
+.calendar-card {
+  width: min(760px, 100%);
+}
+
+.calendar-card .brand {
+  min-height: 64px;
+  padding: 8px 20px 4px;
+  align-items: center;
+}
+
+.calendar-card .brand img {
+  max-height: 56px;
+}
+
+.calendar-card .login-body {
+  padding-top: 16px;
+}
+
+.calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.calendar-header h1 {
+  margin: 4px 0 0;
+  font-size: 24px;
+}
+
+.calendar-header .back-button {
+  width: 40px;
+  flex: 0 0 40px;
+  padding: 0;
+  font-size: 30px;
+  line-height: 1;
+}
+
+.calendar-presences {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.calendar-user-name {
+  color: #566270;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.month-picker {
+  width: 100%;
+  height: 44px;
+  margin: 6px 0 14px;
+  border: 1px solid #cfd8e3;
+  border-radius: 10px;
+  padding: 0 10px;
+  background: #fff;
+  font: inherit;
+  text-align: center;
+  text-align-last: center;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.month-picker::-webkit-calendar-picker-indicator {
+  display: none;
+}
+
+.month-navigation {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) 38px;
+  align-items: end;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.month-picker-field {
+  min-width: 0;
+}
+
+.month-picker-field label {
+  display: block;
+  margin-bottom: 0;
+}
+
+.month-picker-field .month-picker {
+  margin-bottom: 0;
+}
+
+.month-nav-button {
+  width: 38px;
+  height: 44px;
+  box-sizing: border-box;
+  padding: 0;
+  border: 1px solid #cfd8e3;
+  border-radius: 10px;
+  background: #fff;
+  color: #167cac;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.calendar-weekdays,
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.calendar-weekdays {
+  margin-bottom: 6px;
+  color: #7a8693;
+  font-size: 12px;
+  text-align: center;
+}
+
+.calendar-day {
+  min-width: 0;
+  height: 82px;
+  overflow: hidden;
+  border: 1px solid #e1e7ed;
+  border-radius: 9px;
+  padding: 7px;
+  background: #fff;
+  color: #26323d;
+  font: inherit;
+  text-align: left;
+  cursor: default;
+}
+
+.calendar-day.empty {
+  border-color: transparent;
+  background: transparent;
+}
+
+.calendar-day.rest-day {
+  color: #c52f2f;
+  background: #fff8f8;
+}
+
+.calendar-day.worked {
+  border-color: #86c6a4;
+  background: #f2fbf6;
+  cursor: pointer;
+}
+
+.calendar-day.absence {
+  border-color: #d7b15a;
+  background: #fff9e8;
+  color: #805b12;
+  cursor: default;
+}
+
+.calendar-day.nonworking {
+  border-color: #c8d0d8;
+  background: #f1f3f5;
+  color: #7a8693;
+}
+
+.calendar-day.planned-client {
+  border-color: #8faecc;
+  background: #f3f7fb;
+  cursor: pointer;
+}
+
+.calendar-absence-reason {
+  display: block;
+  overflow-wrap: anywhere;
+  margin-top: 3px;
+  color: #805b12;
+  font-size: 10px;
+  line-height: 1.25;
+  font-weight: 800;
+}
+
+.calendar-day-number {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.calendar-work-duration,
+.calendar-work-location {
+  display: block;
+  overflow-wrap: anywhere;
+  font-size: 11px;
+  line-height: 1.25;
+}
+
+.calendar-work-duration {
+  color: #18734b;
+  font-weight: 800;
+}
+
+.calendar-work-location {
+  margin-top: 3px;
+  color: #566270;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  max-height: 26px;
+  font-size: 12px;
+  line-height: 13px;
+  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
+}
+
+.calendar-detail {
+  grid-column: 1 / -1;
+  border: 1px solid #dce4ec;
+  border-radius: 10px;
+  padding: 12px;
+  background: #fff;
+}
+
+.calendar-detail[hidden] {
+  display: none;
+}
+
+.calendar-detail-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.calendar-detail-row > div {
+  display: grid;
+  gap: 6px;
+}
+
+.calendar-detail input {
+  width: 100%;
+  height: 44px;
+  border: 1px solid #cfd8e3;
+  border-radius: 8px;
+  padding: 0 10px;
+  font: inherit;
+}
+
+.client-modal {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(20, 31, 42, 0.42);
+}
+
+.client-modal[hidden] {
+  display: none;
+}
+
+.client-modal-panel {
+  width: min(420px, 100%);
+  display: grid;
+  gap: 12px;
+  border-radius: 16px;
+  padding: 18px;
+  background: #fff;
+  box-shadow: 0 20px 60px rgba(31, 54, 78, 0.28);
+}
+
+.client-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.client-modal-header h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.client-modal-close {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: #eef2f5;
+  color: #566270;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.client-modal-panel input {
+  width: 100%;
+  height: 44px;
+  border: 1px solid #cfd8e3;
+  border-radius: 8px;
+  padding: 0 10px;
+  font: inherit;
+}
+
+@media (max-width: 560px) {
+  .calendar-card {
+    border-radius: 16px;
+  }
+
+  .calendar-weekdays,
+  .calendar-grid {
+    gap: 3px;
+  }
+
+  .calendar-day {
+    height: 68px;
+    min-height: 68px;
+    padding: 5px;
+  }
+
+  .calendar-work-duration,
+  .calendar-work-location {
+    max-height: 22px;
+    font-size: 10px;
+    line-height: 11px;
+  }
+}
+
+form {
+  display: grid;
+  gap: 10px;
+}
+
+label {
+  margin-top: 4px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+input {
+  width: 100%;
+  height: 48px;
+  border: 1px solid #cfd8e3;
+  border-radius: 10px;
+  padding: 0 14px;
+  background: #fff;
+  color: #1d2733;
+  font: inherit;
+  outline: none;
+}
+
+input:focus {
+  border-color: #27a6dc;
+  box-shadow: 0 0 0 3px rgba(39, 166, 220, 0.14);
+}
+
+.password-row {
+  position: relative;
+}
+
+.password-row input {
+  padding-right: 78px;
+}
+
+.show-password {
+  position: absolute;
+  right: 6px;
+  top: 7px;
+  height: 34px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #236f9c;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.error {
+  min-height: 20px;
+  margin: 2px 0 4px;
+  color: #bd2c2c;
+  font-size: 14px;
+}
+
+.submit {
+  height: 50px;
+  border: 0;
+  border-radius: 10px;
+  background: #167cac;
+  color: #fff;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.submit:hover {
+  background: #126b96;
+}
+
+.submit:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+@media (max-width: 480px) {
+  .shell {
+    align-items: start;
+    padding: 0;
+  }
+
+  .calendar-shell {
+    padding: 0;
+  }
+
+  .calendar-shell .calendar-card {
+    width: 100%;
+    margin-top: 0;
+    border-radius: 0;
+  }
+
+  .shell:not(.calendar-shell) .login-card {
+    width: 100%;
+    margin-top: 0;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .login-card {
+    border-radius: 16px;
+  }
+
+  .brand {
+    min-height: 92px;
+    padding: 16px 20px;
+  }
+
+  .calendar-card .brand {
+    min-height: 72px;
+    padding: 18px 20px 6px;
+    align-items: center;
+  }
+
+  .calendar-card .brand img {
+    max-height: 48px;
+  }
+
+  .login-body {
+    padding: 24px 20px;
+  }
+}
