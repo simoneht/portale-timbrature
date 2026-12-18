@@ -1,0 +1,14 @@
+.git/
+.github/
+.gitignore
+.assetsignore
+.vscode/
+.DS_Store
+Thumbs.db
+cloudflare/
+wrangler.jsonc
+crt/
+har/
+py/
+__pycache__/
+*.pyc

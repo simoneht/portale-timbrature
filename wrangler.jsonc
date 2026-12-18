@@ -1,0 +1,14 @@
+{
+  "name": "portale-timbrature",
+  "main": "./cloudflare/worker.js",
+  "compatibility_date": "2026-12-18",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/api/*",
+      "/_next/*",
+      "/presenze/*"
+    ]
+  }
+}

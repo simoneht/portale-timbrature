@@ -74,11 +74,14 @@ function rewriteApiResponseHeaders(upstreamHeaders, workerOrigin) {
 }
 
 export default {
-  async fetch(request) {
+  async fetch(request, env) {
     const requestUrl = new URL(request.url);
     const target = resolveUpstream(requestUrl.pathname, requestUrl.search);
 
     if (!target.isApi) {
+      if (env && env.ASSETS) {
+        return env.ASSETS.fetch(request);
+      }
       const staticResponse = await fetch(target.url, {
         method: request.method,
         redirect: "follow",
