@@ -1,0 +1,14 @@
+# Local certificates and private keys
+crt/
+
+# Browser/network captures can contain credentials and personal data
+har/
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Python cache
+__pycache__/
+*.pyc
