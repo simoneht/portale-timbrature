@@ -1,27 +1,28 @@
-const CACHE_NAME = "portale-timbrature-v2";
+const CACHE_NAME = "portale-timbrature-v3";
+const APP_ROOT = new URL("./", self.location.href);
 const APP_SHELL = [
-  "/",
-  "/index.html",
-  "/dashboard",
-  "/dashboard.html",
-  "/calendario.html",
-  "/clienti.html",
-  "/giorni-lavorativi.html",
-  "/css/styles.css",
-  "/js/api-config.js",
-  "/js/app.js",
-  "/js/dashboard.js",
-  "/js/calendario.js",
-  "/js/clienti.js",
-  "/js/giorni-lavorativi.js",
-  "/manifest.json",
-  "/offline.html",
-  "/img/apple-touch-icon.png",
-  "/img/icon-transparent.png",
-  "/img/icon.png",
-  "/img/logo-wecom.png",
-  "/img/logo-hitech.png"
-];
+  "./",
+  "./index.html",
+  "./html/dashboard.html",
+  "./html/calendario.html",
+  "./html/clienti.html",
+  "./html/giorni-lavorativi.html",
+  "./offline.html",
+  "./css/styles.css",
+  "./js/api-config.js",
+  "./js/app.js",
+  "./js/dashboard.js",
+  "./js/calendario.js",
+  "./js/clienti.js",
+  "./js/giorni-lavorativi.js",
+  "./js/register-sw.js",
+  "./manifest.json",
+  "./img/apple-touch-icon.png",
+  "./img/icon-transparent.png",
+  "./img/icon.png",
+  "./img/logo-wecom.png",
+  "./img/logo-hitech.png"
+].map((path) => new URL(path, APP_ROOT).href);
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -46,43 +47,25 @@ self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
 
   const url = new URL(event.request.url);
-  if (url.pathname.startsWith("/api/") ||
-      url.pathname.startsWith("/backend/") ||
-      url.pathname.startsWith("/_next/") ||
-      url.pathname === "/leaves") {
-    return;
-  }
-
-  if (event.request.mode === "navigate") {
-    event.respondWith(
-      caches.match(event.request).then((cached) => {
-        if (cached) {
-          fetch(event.request).catch(() => {});
-          return cached;
-        }
-        return fetch(event.request).catch(async () => {
-          if (url.pathname === "/dashboard") {
-            return (await caches.match("/dashboard.html")) ||
-              (await caches.match("/offline.html"));
-          }
-          return (await caches.match("/index.html")) ||
-            (await caches.match("/offline.html"));
-        });
-      })
-    );
-    return;
-  }
+  if (url.origin !== self.location.origin) return;
+  if (!url.pathname.startsWith(APP_ROOT.pathname)) return;
 
   event.respondWith(
     caches.match(event.request).then((cached) =>
       cached ||
       fetch(event.request).then((response) => {
-        if (response.ok && url.origin === self.location.origin) {
+        if (response.ok) {
           const copy = response.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
         }
         return response;
-      }).catch(() => cached)
+      }).catch(async () => {
+        if (event.request.mode === "navigate") {
+          return (await caches.match(new URL("./index.html", APP_ROOT))) ||
+            (await caches.match(new URL("./offline.html", APP_ROOT)));
+        }
+        return cached;
+      })
     )
   );
 });
