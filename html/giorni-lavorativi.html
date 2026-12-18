@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f7fb">
+  <link rel="icon" type="image/png" href="/img/icon-transparent.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <title>Giorni lavorativi</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <section class="login-card workdays-card">
+      <header class="brand">
+        <img src="/img/logo-wecom.png" alt="We:Com">
+      </header>
+      <div class="login-body">
+        <div class="workdays-header">
+          <div>
+            <p class="eyebrow">Preferenze</p>
+            <h1>Giorni lavorativi</h1>
+          </div>
+          <a class="back-button" href="/dashboard" aria-label="Torna alla dashboard">‹</a>
+        </div>
+
+        <p class="workdays-description">
+          Seleziona i giorni normalmente lavorativi per tutte le settimane.
+        </p>
+
+        <div class="workdays-list" id="workdays-list">
+          <label><input type="checkbox" value="1"> Lunedì</label>
+          <label><input type="checkbox" value="2"> Martedì</label>
+          <label><input type="checkbox" value="3"> Mercoledì</label>
+          <label><input type="checkbox" value="4"> Giovedì</label>
+          <label><input type="checkbox" value="5"> Venerdì</label>
+          <label><input type="checkbox" value="6"> Sabato</label>
+          <label><input type="checkbox" value="0"> Domenica</label>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="/js/giorni-lavorativi.js"></script>
+  <script src="/js/register-sw.js"></script>
+</body>
+</html>
